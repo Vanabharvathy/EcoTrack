@@ -1,0 +1,258 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoTrack - Smart Recycling</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">♻️ EcoTrack</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#recycle">Recycle</a>
+            <a href="#scanner">Scan QR</a>
+            <a href="#leaderboard">Leaderboard</a>
+        </div>
+    </nav>
+
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Recycle Today,<br>
+                Earn Tomorrow.
+            </h1>
+
+            <p>
+                Turn your recyclable waste into Eco Points
+                and help build a cleaner campus.
+            </p>
+
+            <button onclick="goToRecycle()">
+                Start Recycling ♻️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="statistics">
+
+        <div class="stat-card">
+            <h2 id="totalWaste">0</h2>
+            <p>Items Recycled</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalStudents">0</h2>
+            <p>Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="totalPoints">0</h2>
+            <p>Eco Points</p>
+        </div>
+
+    </section>
+
+
+    <!-- Recycling Section -->
+    <section id="recycle" class="section">
+
+        <h2>♻️ Submit Recycled Waste</h2>
+
+        <div class="recycle-box">
+
+            <label>Student Name</label>
+
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your name"
+            >
+
+
+            <label>Department</label>
+
+            <select id="department">
+
+                <option value="">
+                    Select Department
+                </option>
+
+                <option value="CSE">
+                    CSE
+                </option>
+
+                <option value="IT">
+                    IT
+                </option>
+
+                <option value="ECE">
+                    ECE
+                </option>
+
+                <option value="EEE">
+                    EEE
+                </option>
+
+                <option value="MECH">
+                    Mechanical
+                </option>
+
+            </select>
+
+
+            <label>Waste Type</label>
+
+            <select id="wasteType">
+
+                <option value="">
+                    Select Waste
+                </option>
+
+                <option value="Plastic">
+                    Plastic Bottle
+                </option>
+
+                <option value="Paper">
+                    Paper
+                </option>
+
+                <option value="Can">
+                    Can
+                </option>
+
+                <option value="E-Waste">
+                    E-Waste
+                </option>
+
+                <option value="Cardboard">
+                    Cardboard
+                </option>
+
+            </select>
+
+
+            <label>Quantity</label>
+
+            <input
+                type="number"
+                id="quantity"
+                placeholder="Enter quantity"
+                min="1"
+            >
+
+
+            <button onclick="submitWaste()">
+                Submit ♻️
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- QR Scanner Section -->
+    <section id="scanner" class="section">
+
+        <h2>📱 Scan Recycling Bin</h2>
+
+        <div class="scanner-box">
+
+            <p>
+                Scan the QR code placed on the recycling bin.
+            </p>
+
+            <div id="reader"></div>
+
+            <p id="scan-result">
+                📷 Waiting for QR scan...
+            </p>
+
+            <button
+                id="startScannerBtn"
+                onclick="startScanner()"
+            >
+                📷 Start QR Scanner
+            </button>
+
+            <button
+                id="stopScannerBtn"
+                onclick="stopScanner()"
+                class="stop-button"
+                style="display:none;"
+            >
+                Stop Scanner
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Leaderboard -->
+    <section id="leaderboard" class="section">
+
+        <h2>🏆 Eco Leaderboard</h2>
+
+        <div class="leaderboard">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student</th>
+                        <th>Department</th>
+                        <th>Points</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="leaderboardBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            ♻️ EcoTrack | Smart Waste Management System
+        </p>
+
+    </footer>
+
+
+    <!-- QR Scanner Library -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+```
